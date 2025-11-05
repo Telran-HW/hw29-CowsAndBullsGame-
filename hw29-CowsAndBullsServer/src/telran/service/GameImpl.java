@@ -13,6 +13,7 @@ public class GameImpl implements Game, Serializable {
 	
     private final Map<Long, List<String>> results;
     private long idCounter;
+    Move move;
     
     public GameImpl() {
 		super();
@@ -22,6 +23,7 @@ public class GameImpl implements Game, Serializable {
 
 	@Override
     public Long addIdGame() {
+		move = new Move();
         long id = idCounter++;
         results.put(id, new ArrayList<>());
         //System.out.println(results);
@@ -31,7 +33,7 @@ public class GameImpl implements Game, Serializable {
     @Override
     public Map<String, Integer> makeMove(Long gameId, String userInput) {
     	
-        Move move = new Move();
+        
         Map<String, Integer> score = move.getScore(userInput);
         
         results.get(gameId).add("Move: " + userInput + " " + score);
